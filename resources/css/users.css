@@ -1,0 +1,326 @@
+
+/* ==================================================
+   FILE: resources/css/users.css
+   PROJECT: Campus Facility Booking System
+   MODULE: User Management
+   PURPOSE: Contains all styling for User Management
+================================================== */
+
+
+/* ==================================================
+   SECTION 1: MAIN USER MANAGEMENT PAGE
+   PURPOSE: Sets the background, font and text colour
+   for the entire User Management interface.
+================================================== */
+
+.users-page {
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: 'Instrument Sans', Arial, sans-serif;
+    color: #1e293b;
+}
+
+
+/* ==================================================
+   SECTION 2: NAVIGATION BAR
+   PURPOSE: Styles the top navigation area of the
+   User Management pages.
+================================================== */
+
+.users-navbar {
+    background: #1e3a8a;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.users-navbar h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.users-navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   SECTION 3: MAIN CONTENT CONTAINER
+   PURPOSE: Controls the width, spacing and position
+   of the main page content.
+================================================== */
+
+.users-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+
+/* ==================================================
+   SECTION 4: PAGE HEADING
+   PURPOSE: Styles page titles, descriptions and the
+   action button area.
+================================================== */
+
+.users-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.users-heading h2 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.users-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+
+/* ==================================================
+   SECTION 5: CONTENT CARD
+   PURPOSE: Creates the white container used for
+   tables, forms and user information.
+================================================== */
+
+.users-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+}
+
+
+/* ==================================================
+   SECTION 6: USER TABLE
+   PURPOSE: Styles the table displaying registered
+   users and their account information.
+================================================== */
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 14px;
+}
+
+.users-table td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.users-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ==================================================
+   SECTION 7: USER ROLE BADGES
+   PURPOSE: Visually distinguishes administrator
+   accounts from student accounts.
+================================================== */
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.role-administrator {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.role-student {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* ==================================================
+   SECTION 8: GENERAL ACTION BUTTON
+   PURPOSE: Provides consistent styling for buttons
+   such as Add New User and Back to Users.
+================================================== */
+
+.users-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 7px;
+    background: #1e40af;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.users-button:hover {
+    background: #1e3a8a;
+}
+
+
+/* ==================================================
+   SECTION 9: USER ACTION LINKS
+   PURPOSE: Organizes View, Edit and Delete actions
+   displayed in the User Management table.
+================================================== */
+
+.users-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.users-actions a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.users-edit {
+    color: #1d4ed8;
+}
+
+.users-delete {
+    color: #dc2626;
+}
+
+
+/* ==================================================
+   SECTION 10: ALERT MESSAGES
+   PURPOSE: Styles success and error notifications
+   displayed after user management operations.
+================================================== */
+
+.users-alert {
+    padding: 12px 16px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.users-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.users-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ==================================================
+   SECTION 11: PAGINATION
+   PURPOSE: Adds spacing around navigation controls
+   when the user list contains multiple pages.
+================================================== */
+
+.users-pagination {
+    margin-top: 20px;
+}
+
+
+/* ==================================================
+   SECTION 12: RESPONSIVE DESIGN
+   PURPOSE: Adjusts the User Management layout for
+   mobile phones and smaller screen sizes.
+================================================== */
+
+@media (max-width: 640px) {
+    .users-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .users-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .users-card {
+        padding: 12px;
+    }
+
+    .users-navbar h1 {
+        font-size: 16px;
+    }
+}
+
+
+/* ==================================================
+   SECTION 13: USER FORM STYLING
+   PURPOSE: Styles input fields and dropdowns used
+   in Create User and Edit User forms.
+================================================== */
+
+.users-card .form-group {
+    margin-bottom: 20px;
+}
+
+.users-card .form-group input,
+.users-card .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+.users-card .form-group input:focus,
+.users-card .form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Ensures form buttons use the same font as the application. */
+.users-card .users-button {
+    font-family: inherit;
+}
+
+
+/* ==================================================
+   SECTION 14: USER DETAILS PAGE
+   PURPOSE: Styles individual information rows on
+   resources/views/users/show.blade.php.
+================================================== */
+
+.user-detail-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.user-detail-item strong {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.user-detail-item p {
+    color: #1e293b;
+    font-size: 15px;
+}
