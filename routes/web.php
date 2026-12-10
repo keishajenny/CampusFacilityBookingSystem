@@ -15,6 +15,9 @@ Route::get('/', function () {
         : redirect()->route('facilities.index');
 });
 
+// Redirect homepage to login page.
+Route::redirect('/', '/login');
+
 // Guest authentication routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -31,13 +34,13 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 
     Route::get('/dashboard', function () {
-    abort_unless(
-        auth()->user()->role === 'administrator',
-        403
-    );
+        abort_unless(
+            auth()->user()->role === 'administrator',
+            403
+        );
 
-    return view('dashboard');
-})->name('dashboard');
+        return view('dashboard');
+    })->name('dashboard');
 
     // User Management
     Route::resource('users', UserController::class);
