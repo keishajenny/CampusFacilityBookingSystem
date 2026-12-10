@@ -1,0 +1,559 @@
+/* ==================================================
+   FILE: resources/css/facilities.css
+   MODULE: Facility Management
+   PURPOSE: Colourful, self-contained styling for all
+   facility pages. Every class starts with "fx-" so it
+   never affects the Users pages or the dashboard.
+================================================== */
+
+/* ---------- Colour themes (set on a card or page) ---------- */
+.fx-theme-indigo { --c1: #4f46e5; --c2: #818cf8; --soft: #e0e7ff; --ink: #3730a3; }
+.fx-theme-violet { --c1: #7c3aed; --c2: #c084fc; --soft: #f3e8ff; --ink: #6b21a8; }
+.fx-theme-teal   { --c1: #0d9488; --c2: #2dd4bf; --soft: #ccfbf1; --ink: #115e59; }
+.fx-theme-amber  { --c1: #f59e0b; --c2: #fcd34d; --soft: #fef3c7; --ink: #92400e; }
+.fx-theme-sky    { --c1: #0284c7; --c2: #38bdf8; --soft: #e0f2fe; --ink: #075985; }
+
+/* ---------- Page shell ---------- */
+.fx-page {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 320px);
+    font-family: 'Instrument Sans', Arial, sans-serif;
+    color: #1e293b;
+}
+
+.fx-nav {
+    background: linear-gradient(120deg, #312e81, #4f46e5 55%, #0ea5e9);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fx-nav h1 { font-size: 19px; font-weight: 700; }
+
+.fx-nav-links { display: flex; align-items: center; gap: 12px; }
+
+.fx-nav a,
+.fx-nav button {
+    color: white;
+    text-decoration: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+}
+
+.fx-nav a:hover,
+.fx-nav button:hover { background: rgba(255, 255, 255, 0.28); }
+
+.fx-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+}
+
+/* ---------- Hero banner ---------- */
+.fx-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 30px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(120deg, var(--c1, #4f46e5), var(--c2, #38bdf8));
+    box-shadow: 0 12px 30px -12px var(--c1, #4f46e5);
+    margin-bottom: 26px;
+}
+
+.fx-hero h2 { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.fx-hero p { margin-top: 6px; opacity: 0.92; font-size: 15px; }
+
+.fx-hero-icon {
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+/* ---------- Stats ---------- */
+.fx-stats { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.fx-stat {
+    min-width: 108px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.fx-stat strong { display: block; font-size: 26px; line-height: 1.1; }
+.fx-stat span { font-size: 13px; opacity: 0.95; }
+
+/* ---------- Alerts ---------- */
+.fx-alert {
+    padding: 13px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.fx-alert ul { padding-left: 18px; }
+.fx-alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.fx-alert-error { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+
+/* ---------- Buttons ---------- */
+.fx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: #4f46e5;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.fx-btn:hover { background: #4338ca; }
+.fx-btn-light { background: white; color: #3730a3; border-color: #c7d2fe; }
+.fx-btn-light:hover { background: #eef2ff; }
+.fx-btn-white { background: white; color: #3730a3; }
+.fx-btn-white:hover { background: #eef2ff; }
+.fx-btn-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.fx-btn-warn:hover { background: #fde68a; }
+.fx-btn-danger { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+.fx-btn-danger:hover { background: #fecdd3; }
+.fx-btn-sm { padding: 7px 12px; font-size: 13px; }
+
+.fx-btn:focus-visible,
+.fx-nav a:focus-visible,
+.fx-nav button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* ---------- Filter bar ---------- */
+.fx-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.08);
+}
+
+.fx-filter input,
+.fx-filter select {
+    padding: 10px 14px;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.fx-filter input { flex: 1 1 240px; }
+
+.fx-filter input:focus,
+.fx-filter select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+/* ---------- Facility cards ---------- */
+.fx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+}
+
+.fx-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.25);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.fx-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -12px var(--c1);
+}
+
+.fx-card-top {
+    position: relative;
+    padding: 22px 20px 18px;
+    color: white;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.fx-card-icon { font-size: 34px; line-height: 1; }
+.fx-card-top h3 { margin-top: 10px; font-size: 19px; font-weight: 700; }
+.fx-card-top .fx-pill { position: absolute; top: 16px; right: 16px; }
+
+.fx-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px 20px;
+}
+
+.fx-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.fx-chip {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fx-desc {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fx-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.fx-card-actions form { margin: 0; }
+
+/* ---------- Status pills ---------- */
+.fx-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: white;
+}
+
+.fx-pill-available { color: #047857; }
+.fx-pill-unavailable { color: #be123c; }
+
+/* ---------- Empty state ---------- */
+.fx-empty {
+    text-align: center;
+    padding: 50px 20px;
+    background: white;
+    border-radius: 18px;
+    color: #64748b;
+}
+
+.fx-empty strong { display: block; font-size: 18px; color: #1e293b; margin-bottom: 6px; }
+
+/* ---------- Detail page ---------- */
+.fx-panel {
+    background: white;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.2);
+}
+
+.fx-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.fx-tile {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--soft);
+    color: var(--ink);
+}
+
+.fx-tile small { display: block; font-size: 12px; font-weight: 600; opacity: 0.8; margin-bottom: 4px; }
+.fx-tile strong { font-size: 18px; }
+
+.fx-panel h4 { font-size: 15px; margin-bottom: 8px; }
+.fx-panel p { color: #475569; line-height: 1.65; max-width: 70ch; }
+
+.fx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.fx-actions form { margin: 0; }
+
+/* ---------- Forms ---------- */
+.fx-form { max-width: 720px; }
+
+.fx-field { margin-bottom: 20px; }
+
+.fx-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3730a3;
+}
+
+.fx-field input,
+.fx-field select,
+.fx-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    background: #fafaff;
+}
+
+.fx-field textarea { resize: vertical; }
+
+.fx-field input:focus,
+.fx-field select:focus,
+.fx-field textarea:focus {
+    outline: none;
+    border-color: #4f46e5;
+    background: white;
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.fx-error { color: #be123c; font-size: 13px; margin-top: 6px; }
+
+.fx-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+
+/* ---------- Motion + responsive ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .fx-card, .fx-btn { transition: none; }
+    .fx-card:hover { transform: none; }
+}
+
+@media (max-width: 640px) {
+    .fx-container { padding: 22px 14px 40px; }
+    .fx-hero { padding: 22px 20px; }
+    .fx-hero h2 { font-size: 23px; }
+    .fx-nav h1 { font-size: 16px; }
+    .fx-row { grid-template-columns: 1fr; }
+}
+
+
+/* ==================================================
+   LOGIN PAGE + ADMIN DASHBOARD (merged from theme.css)
+================================================== */
+
+/* ---------- Login page ---------- */
+body.auth-page {
+    font-family: 'Instrument Sans', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.5), transparent 45%),
+        linear-gradient(135deg, #312e81, #4f46e5 55%, #0ea5e9);
+}
+
+.auth-page .login-container {
+    border-radius: 22px;
+    padding: 42px 38px 34px;
+    box-shadow: 0 25px 60px -20px rgba(30, 27, 75, 0.7);
+    border-top: 6px solid #f59e0b;
+}
+
+.auth-page .header::before {
+    content: '🏫';
+    display: block;
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.auth-page .header h1 { color: #3730a3; font-weight: 700; }
+
+.auth-page .form-group label { color: #3730a3; }
+
+.auth-page .form-group input[type="email"],
+.auth-page .password-wrapper input {
+    border-color: #c7d2fe;
+    border-radius: 10px;
+    background: #fafaff;
+}
+
+.auth-page input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px #e0e7ff;
+}
+
+.auth-page .password-toggle:hover { color: #4f46e5; }
+
+.auth-page .login-submit {
+    border-radius: 10px;
+    background: linear-gradient(120deg, #4f46e5, #0ea5e9);
+    font-family: inherit;
+    transition: filter 0.15s;
+}
+
+.auth-page .login-submit:hover {
+    background: linear-gradient(120deg, #4338ca, #0284c7);
+    filter: brightness(1.05);
+}
+
+.auth-page .login-submit:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.auth-page .alert {
+    background: #ffe4e6;
+    color: #9f1239;
+    border: 1px solid #fda4af;
+    border-radius: 10px;
+}
+
+/* ---------- Admin dashboard: module cards ---------- */
+.fx-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.fx-module {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    background: white;
+    border-radius: 18px;
+    border-top: 6px solid var(--c1);
+    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.25);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.fx-module:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -12px var(--c1);
+}
+
+.fx-module-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    font-size: 26px;
+}
+
+.fx-module h3 { font-size: 19px; font-weight: 700; color: var(--ink); }
+
+.fx-module p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 8px;
+}
+
+.fx-module .fx-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    background: var(--c1);
+}
+
+.fx-module .fx-btn:hover { filter: brightness(0.92); }
+
+.fx-module-soon { opacity: 0.75; }
+
+.fx-soon-tag {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-module, .auth-page .login-submit { transition: none; }
+    .fx-module:hover { transform: none; }
+}
+
+@media (max-width: 480px) {
+    .auth-page .login-container { padding: 32px 22px 26px; }
+}
+
+
+/* ==================================================
+   DELETE CONFIRMATION (HTML popover, no JavaScript)
+================================================== */
+
+.fx-btn-danger-solid {
+    background: #e11d48;
+    color: white;
+}
+
+.fx-btn-danger-solid:hover { background: #be123c; }
+
+.fx-confirm {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    padding: 30px 28px 26px;
+    border: none;
+    border-top: 6px solid #e11d48;
+    border-radius: 18px;
+    text-align: center;
+    color: #1e293b;
+    font-family: 'Instrument Sans', Arial, sans-serif;
+    box-shadow: 0 30px 70px -20px rgba(30, 27, 75, 0.6);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+}
+
+.fx-confirm::backdrop {
+    background: rgba(30, 27, 75, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.fx-confirm-icon { font-size: 40px; line-height: 1; margin-bottom: 10px; }
+.fx-confirm h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.fx-confirm p { color: #64748b; font-size: 14px; line-height: 1.55; }
+.fx-confirm p strong { color: #1e293b; }
+
+.fx-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.fx-confirm-actions form { margin: 0; }

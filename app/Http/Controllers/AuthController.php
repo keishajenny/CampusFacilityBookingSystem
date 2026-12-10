@@ -53,7 +53,9 @@ class AuthController extends Controller
             // Reset failed login attempts.
             RateLimiter::clear($throttleKey);
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->route(
+                $request->user()->role === 'administrator' ? 'dashboard' : 'facilities.index'
+            );
         }
 
         // Record failed login attempt.

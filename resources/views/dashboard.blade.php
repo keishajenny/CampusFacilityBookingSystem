@@ -1,120 +1,77 @@
+{{--
+| FILE: resources/views/dashboard.blade.php
+| PURPOSE: Administrator dashboard with shortcuts to each module.
+| Styling: facilities.css (fx-*) and theme.css.
+--}}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Campus Facility Booking</title>
+@extends('layouts.app')
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+@section('title', 'Dashboard | Campus Facility Booking System')
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-            min-height: 100vh;
-        }
+@section('content')
 
-        header {
-            background: #1e3a8a;
-            color: white;
-            padding: 22px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
+@php
+    $totalUsers = \App\Models\User::count();
+    $totalFacilities = \App\Models\Facility::count();
+    $availableFacilities = \App\Models\Facility::available()->count();
+@endphp
 
-        header h1 {
-            font-size: 20px;
-        }
+<div class="fx-page">
 
-        .logout {
-            background: white;
-            color: #1e3a8a;
-            padding: 10px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    @include('facilities._nav')
 
-        main {
-            max-width: 1100px;
-            margin: 45px auto;
-            padding: 0 20px;
-        }
+    <main class="fx-container">
 
-        .welcome {
-            margin-bottom: 30px;
-        }
+        <section class="fx-hero">
+            <div>
+                <div class="fx-hero-icon">👋</div>
+                <h2>Welcome, {{ auth()->user()->name }}!</h2>
+                <p>You are logged in as an Administrator.</p>
+            </div>
 
-        .welcome h2 {
-            margin-bottom: 10px;
-        }
-
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-            max-width: 450px;
-        }
-
-        .card h3 {
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #64748b;
-            margin-bottom: 22px;
-            line-height: 1.5;
-        }
-
-        .button {
-            display: inline-block;
-            background: #1e40af;
-            color: white;
-            padding: 11px 18px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h1>Campus Facility Booking System</h1>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="logout" type="submit">Logout</button>
-        </form>
-    </header>
-
-    <main>
-        <section class="welcome">
-            <h2>Welcome, {{ auth()->user()->name }}!</h2>
-            <p>You are logged in as an Administrator.</p>
+            <div class="fx-stats">
+                <div class="fx-stat"><strong>{{ $totalUsers }}</strong><span>Users</span></div>
+                <div class="fx-stat"><strong>{{ $totalFacilities }}</strong><span>Facilities</span></div>
+                <div class="fx-stat"><strong>{{ $availableFacilities }}</strong><span>Available now</span></div>
+            </div>
         </section>
 
-        <section class="card">
-            <h3>User Management</h3>
-            <p>
-                Create, view, update, and manage student
-                and administrator accounts.
-            </p>
+        <div class="fx-modules">
 
-            <a href="{{ route('users.index') }}" class="button">
-                Manage Users
-            </a>
-        </section>
+            <section class="fx-module fx-theme-violet">
+                <div class="fx-module-icon">👥</div>
+                <h3>User Management</h3>
+                <p>Create, view, update, and manage student and administrator accounts.</p>
+                <a href="{{ route('users.index') }}" class="fx-btn">Manage Users</a>
+            </section>
+
+            <section class="fx-module fx-theme-teal">
+                <div class="fx-module-icon">🏫</div>
+                <h3>Facility Management</h3>
+                <p>Add, view, update, and manage campus facilities and their availability.</p>
+                <a href="{{ route('facilities.index') }}" class="fx-btn">Manage Facilities</a>
+            </section>
+
+            {{-- Booking card: becomes a real link once the Booking module adds bookings.index --}}
+            @if (Route::has('bookings.index'))
+                <section class="fx-module fx-theme-amber">
+                    <div class="fx-module-icon">📅</div>
+                    <h3>Booking Management</h3>
+                    <p>Review reservation requests, approve or reject them, and track booking history.</p>
+                    <a href="{{ route('bookings.index') }}" class="fx-btn">Manage Bookings</a>
+                </section>
+            @else
+                <section class="fx-module fx-module-soon fx-theme-amber">
+                    <div class="fx-module-icon">📅</div>
+                    <h3>Booking Management</h3>
+                    <p>Review reservation requests, approve or reject them, and track booking history.</p>
+                    <span class="fx-soon-tag">Coming soon</span>
+                </section>
+            @endif
+
+        </div>
+
     </main>
+</div>
 
-</body>
-</html>
+@endsection
