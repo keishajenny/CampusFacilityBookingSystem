@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FacilityController;
+use App\Http\Controllers\BookingController;
 
 Route::get('/', function () {
     if (! auth()->check()) {
@@ -49,4 +50,16 @@ Route::middleware('auth')->group(function () {
     Route::patch('facilities/{facility}/toggle-status', [FacilityController::class, 'toggleStatus'])
         ->name('facilities.toggle-status');
     Route::resource('facilities', FacilityController::class);
+
+    // Booking Management
+    // User booking actions
+    Route::patch('bookings/{booking}/cancel', [BookingController::class, 'cancel'])
+        ->name('bookings.cancel');
+    // Administrator booking actions
+    Route::patch('bookings/{booking}/approve', [BookingController::class, 'approve'])
+        ->name('bookings.approve');
+    Route::patch('bookings/{booking}/reject', [BookingController::class, 'reject'])
+        ->name('bookings.reject');
+    Route::resource('bookings', BookingController::class)
+        ->except(['destroy']);
 });
