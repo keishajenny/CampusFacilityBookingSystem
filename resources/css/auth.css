@@ -1,0 +1,352 @@
+
+/* =================================
+   AUTHENTICATION PAGE
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.auth-page {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+
+    background-color: #162B4D;
+    background-image: var(--login-background);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+/* =================================
+   LOGIN CONTAINER
+================================= */
+
+.auth-page .login-container {
+    background: rgba(248, 249, 250, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    border-radius: 20px;
+    border-top: 5px solid #C69B3A;
+
+    box-shadow: 0 20px 55px rgba(15, 30, 54, 0.30);
+
+    animation: loginFadeIn 0.5s ease;
+}
+
+@keyframes loginFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   HEADER AND UNIVERSITY LOGO
+================================= */
+
+.auth-page .header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Desktop logo size */
+.auth-page .university-logo {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-page .university-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.auth-page .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #162B4D;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+}
+
+.auth-page .header p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   FORM FIELDS
+================================= */
+
+.auth-page .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-page .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 8px;
+}
+
+.auth-page .form-group input[type="email"],
+.auth-page .password-wrapper input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #E2DDD3;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1F2937;
+    background: #FFFFFF;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.auth-page .form-group input:hover,
+.auth-page .password-wrapper input:hover {
+    border-color: #C69B3A;
+}
+
+.auth-page input:focus {
+    outline: none;
+    border-color: #C69B3A;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(198, 155, 58, 0.20);
+}
+
+.auth-page input::placeholder {
+    color: #94A3B8;
+}
+
+
+/* =================================
+   PASSWORD VISIBILITY
+================================= */
+
+.auth-page .password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-page .password-wrapper input {
+    padding-right: 48px;
+}
+
+.auth-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0;
+
+    border: none;
+    background: transparent !important;
+    color: #64748B;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: color 0.2s ease;
+}
+
+.auth-page .password-toggle:hover {
+    background: transparent !important;
+    color: #162B4D;
+}
+
+.auth-page .password-toggle:focus-visible {
+    outline: 2px solid #C69B3A;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.auth-page .password-toggle svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+
+/* =================================
+   REMEMBER ME
+================================= */
+
+.auth-page .remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+
+    font-size: 13px;
+    color: #475569;
+}
+
+.auth-page .remember input {
+    width: 15px;
+    height: 15px;
+    accent-color: #162B4D;
+    cursor: pointer;
+}
+
+.auth-page .remember label {
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+
+/* =================================
+   LOGIN BUTTON
+================================= */
+
+.auth-page .login-submit {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(110deg, #162B4D, #1E3A5F);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
+}
+
+.auth-page .login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(22, 43, 77, 0.32);
+    filter: brightness(1.06);
+}
+
+.auth-page .login-submit:active {
+    transform: translateY(0);
+}
+
+.auth-page .login-submit:focus-visible {
+    outline: 3px solid rgba(198, 155, 58, 0.45);
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   ERROR MESSAGES
+================================= */
+
+.auth-page .error {
+    color: #991B1B;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.auth-page .alert {
+    background: #FEE2E2;
+    color: #991B1B;
+    padding: 13px;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.auth-page .footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #64748B;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE LAYOUT
+   Applies at 480px and below
+================================= */
+
+@media (max-width: 480px) {
+
+    .auth-page .login-container {
+        padding: 30px 23px;
+        border-radius: 16px;
+    }
+
+    .auth-page .header h1 {
+        font-size: 22px;
+    }
+
+    .auth-page .university-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+}
+
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page .login-container {
+        animation: none;
+    }
+
+    .auth-page .login-submit,
+    .auth-page input {
+        transition: none;
+    }
+
+}

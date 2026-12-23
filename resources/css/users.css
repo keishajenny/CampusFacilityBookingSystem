@@ -1,0 +1,312 @@
+
+/* ==================================================
+   FILE: resources/css/users.css
+   MODULE: User Management
+   DESIGN: University of Surakarta
+================================================== */
+
+/* ---------- Main page ---------- */
+.users-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #F4F6FA;
+    color: #1F2937;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+.users-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 32px 40px 60px;
+    box-sizing: border-box;
+}
+
+/* ---------- Page heading ---------- */
+.users-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.users-heading h2 {
+    margin: 0;
+    color: #162B4D;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.users-heading p {
+    margin-top: 7px;
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* ---------- User table card ---------- */
+.users-card {
+    width: 100%;
+    padding: 24px;
+    overflow-x: auto;
+    border: 1px solid #E8ECF2;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 20px -8px rgba(30,41,59,.2);
+    box-sizing: border-box;
+}
+
+/* ---------- User table ---------- */
+.users-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.users-table thead th {
+    padding: 16px 14px;
+    border-bottom: 2px solid #C69B3A;
+    background: #F4F7FB;
+    color: #162B4D;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.users-table thead th:first-child {
+    border-top-left-radius: 9px;
+}
+
+.users-table thead th:last-child {
+    border-top-right-radius: 9px;
+}
+
+.users-table tbody td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #E8ECF2;
+    color: #334155;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.users-table tbody tr {
+    transition: background .2s ease;
+}
+
+.users-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- Role badges ---------- */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-administrator {
+    background: #E8EAFB;
+    color: #4338A5;
+}
+
+.role-student {
+    background: #E8F7F1;
+    color: #087F65;
+}
+
+/* ---------- Buttons ---------- */
+.users-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 1px solid #162B4D;
+    border-radius: 10px;
+    background: #162B4D;
+    color: white;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.users-button:hover {
+    background: #254B75;
+    border-color: #254B75;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* ---------- Table action links ---------- */
+.users-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.users-actions a,
+.users-actions button {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.users-edit {
+    color: #162B4D;
+}
+
+.users-edit:hover {
+    color: #C69B3A;
+}
+
+.users-delete {
+    color: #DC3545;
+}
+
+.users-delete:hover {
+    color: #A61E2B;
+}
+
+/* ---------- Alerts ---------- */
+.users-alert {
+    padding: 13px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.users-success {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #6EE7B7;
+}
+
+.users-error {
+    background: #FFE4E6;
+    color: #9F1239;
+    border: 1px solid #FDA4AF;
+}
+
+/* ---------- Pagination ---------- */
+.users-pagination {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #E8ECF2;
+}
+
+/* ---------- User forms ---------- */
+.users-card .form-group {
+    margin-bottom: 20px;
+}
+
+.users-card .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.users-card .form-group input,
+.users-card .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D8DEE8;
+    border-radius: 10px;
+    background: white;
+    color: #1F2937;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.users-card .form-group input:focus,
+.users-card .form-group select:focus {
+    outline: none;
+    border-color: #C69B3A;
+    box-shadow: 0 0 0 3px rgba(198,155,58,.16);
+}
+
+.users-card .users-button {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+/* ---------- User details ---------- */
+.user-detail-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #E8ECF2;
+}
+
+.user-detail-item strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.user-detail-item p {
+    color: #162B4D;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .users-container {
+        padding: 22px 18px 40px;
+    }
+
+    .users-heading h2 {
+        font-size: 24px;
+    }
+
+    .users-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .users-container {
+        padding: 22px 14px 40px;
+    }
+
+    .users-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .users-heading > div:last-child {
+        width: 100%;
+    }
+
+    .users-card {
+        padding: 12px;
+    }
+
+    .users-table {
+        min-width: 650px;
+    }
+}
