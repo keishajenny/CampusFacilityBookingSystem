@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\BookingController;
+use App\Models\Booking;
 
 Route::get('/', function () {
     if (! auth()->check()) {
@@ -15,9 +16,6 @@ Route::get('/', function () {
         ? redirect()->route('dashboard')
         : redirect()->route('facilities.index');
 });
-
-// Redirect homepage to login page.
-Route::redirect('/', '/login');
 
 // Guest authentication routes
 Route::middleware('guest')->group(function () {
@@ -40,6 +38,22 @@ Route::middleware('auth')->group(function () {
             403
         );
 
+         $upcomingBookings = Booking::query()
+        ->join('facilities', 'bookings.facility_id', '=', 'facilities.id')
+        ->whereDate('bookings.booking_date', '>=', now()->toDateString())
+        ->whereIn('bookings.status', [
+            Booking::STATUS_PENDING,
+            Booking::STATUS_APPROVED,
+        ])
+        ->orderBy('bookings.booking_date')
+        ->orderBy('bookings.start_time')
+        ->select(
+            'bookings.*',
+            'facilities.name as facility_name'
+        )
+        ->limit(4)
+        ->get();
+
         return view('dashboard');
     })->name('dashboard');
 
@@ -60,6 +74,9 @@ Route::middleware('auth')->group(function () {
         ->name('bookings.approve');
     Route::patch('bookings/{booking}/reject', [BookingController::class, 'reject'])
         ->name('bookings.reject');
+    // Administrator Schedule
+    Route::get('/schedule', [BookingController::class, 'schedule'])
+        ->name('schedule.index');
     Route::resource('bookings', BookingController::class)
         ->except(['destroy']);
 });

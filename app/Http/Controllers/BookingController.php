@@ -20,6 +20,27 @@ class BookingController extends Controller
         );
     }
 
+
+    /**
+     * Display the upcoming schedule for all campus facilities.
+     */
+    public function schedule()
+    {
+        $this->authorizeAdministrator();
+
+        $schedules = Booking::with(['user', 'facility'])
+            ->whereDate('booking_date', '>=', now()->toDateString())
+            ->whereIn('status', [
+                Booking::STATUS_PENDING,
+                Booking::STATUS_APPROVED,
+            ])
+            ->orderBy('booking_date')
+            ->orderBy('start_time')
+            ->paginate(15);
+
+        return view('bookings.schedule', compact('schedules'));
+    }
+
     /**
     * Display bookings.
     */
@@ -39,15 +60,66 @@ class BookingController extends Controller
     }
 
     /**
+     * Check whether an approved booking already occupies the requested time.
+     */
+    private function hasApprovedConflict(
+        int $facilityId,
+        string $date,
+        string $startTime,
+        string $endTime,
+        ?int $ignoreBookingId = null
+    ): bool {
+        return Booking::query()
+            ->where('facility_id', $facilityId)
+            ->whereDate('booking_date', $date)
+            ->where('status', Booking::STATUS_APPROVED)
+            ->where('start_time', '<', $endTime)
+            ->where('end_time', '>', $startTime)
+            ->when($ignoreBookingId, fn ($query) => $query->where('id', '!=', $ignoreBookingId))
+            ->exists();
+    }
+
+    /**
     * Show the form for creating a booking.
     */
-    public function create()
+    public function create(Request $request)
     {
+        $request->validate([
+            'facility_id' => ['nullable', 'integer', 'exists:facilities,id'],
+            'schedule_date' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
         $facilities = Facility::available()
             ->orderBy('name')
             ->get();
 
-        return view('bookings.create', compact('facilities'));
+        $selectedFacility = $facilities->firstWhere(
+            'id',
+            $request->query('facility_id')
+        );
+
+        $selectedDate = $request->query('schedule_date', now()->toDateString());
+
+        $scheduleBookings = collect();
+
+        if ($selectedFacility) {
+            $scheduleBookings = Booking::query()
+                ->where('facility_id', $selectedFacility->id)
+                ->whereDate('booking_date', $selectedDate)
+                ->whereIn('status', [
+                    Booking::STATUS_PENDING,
+                    Booking::STATUS_APPROVED,
+                ])
+                ->orderBy('start_time')
+                ->get(['start_time', 'end_time', 'status']);
+        }
+
+        return view('bookings.create', compact(
+            'facilities',
+            'selectedFacility',
+            'selectedDate',
+            'scheduleBookings'
+        ));
     }
 
     /**
@@ -88,6 +160,19 @@ class BookingController extends Controller
                 ->withInput()
                 ->withErrors([
                     'facility_id' => 'This facility is currently unavailable.',
+                ]);
+        }
+
+        if ($this->hasApprovedConflict(
+            $facility->id,
+            $validated['booking_date'],
+            $validated['start_time'],
+            $validated['end_time']
+        )) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'start_time' => 'This time overlaps an approved booking. Please choose another time.',
                 ]);
         }
 
@@ -188,6 +273,20 @@ class BookingController extends Controller
                 ]);
         }
 
+        if ($this->hasApprovedConflict(
+            $facility->id,
+            $validated['booking_date'],
+            $validated['start_time'],
+            $validated['end_time'],
+            $booking->id
+        )) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'start_time' => 'This time overlaps an approved booking. Please choose another time.',
+                ]);
+        }
+
         $booking->update($validated);
 
         return redirect()
@@ -225,12 +324,13 @@ class BookingController extends Controller
 
         abort_unless($booking->isPending(), 403);
 
-        $hasConflict = Booking::where('facility_id', $booking->facility_id)
-            ->where('booking_date', $booking->booking_date)
-            ->where('status', Booking::STATUS_APPROVED)
-            ->where('start_time', '<', $booking->end_time)
-            ->where('end_time', '>', $booking->start_time)
-            ->exists();
+        $hasConflict = $this->hasApprovedConflict(
+            $booking->facility_id,
+            $booking->booking_date->format('Y-m-d'),
+            $booking->start_time,
+            $booking->end_time,
+            $booking->id
+        );
 
         if ($hasConflict) {
             return back()->with(

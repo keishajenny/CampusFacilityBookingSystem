@@ -10,23 +10,6 @@
 
 <div class="fx-page">
 
-    <nav class="fx-nav">
-        <h1>Campus Facility Booking</h1>
-
-        <div class="fx-nav-links">
-            <a href="{{ route('facilities.index') }}">Facilities</a>
-
-            @if ($isAdmin)
-                <a href="{{ route('dashboard') }}">Dashboard</a>
-            @endif
-
-            <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
-                @csrf
-                <button type="submit">Logout</button>
-            </form>
-        </div>
-    </nav>
-
     <main class="fx-container">
 
         @if (session('success'))
@@ -43,7 +26,6 @@
 
         <section class="fx-hero">
             <div>
-                <div class="fx-hero-icon">📅</div>
                 <h2>Booking Management</h2>
                 <p>
                     {{ $isAdmin
@@ -66,15 +48,30 @@
             <div class="fx-grid">
 
                 @foreach ($bookings as $booking)
-                    <article class="fx-card">
 
+                    <article class="fx-card fx-booking-card">
+
+                        {{-- Facility Image --}}
+                        <div class="fx-card-image">
+                            @if ($booking->facility->image)
+                                <img
+                                    src="{{ asset('images/facilities/' . $booking->facility->image) }}"
+                                    alt="{{ $booking->facility->name }}"
+                                    loading="lazy"
+                                >
+                            @else
+                                <div class="fx-card-image-placeholder">
+                                    Image not available
+                                </div>
+                            @endif
+                        </div>
+
+                        {{-- Facility Header --}}
                         <div class="fx-card-top">
 
                             <span class="fx-pill
                                 @if ($booking->status === 'approved')
                                     fx-pill-available
-                                @elseif ($booking->status === 'pending')
-                                    fx-pill-unavailable
                                 @else
                                     fx-pill-unavailable
                                 @endif
@@ -82,15 +79,18 @@
                                 {{ ucfirst($booking->status) }}
                             </span>
 
-                            <div class="fx-card-icon">📋</div>
-
                             <h3>{{ $booking->facility->name }}</h3>
+
                         </div>
 
+                        {{-- Booking Information --}}
                         <div class="fx-card-body">
 
                             @if ($isAdmin)
-                                <p><strong>Student:</strong> {{ $booking->user->name }}</p>
+                                <p>
+                                    <strong>Student:</strong>
+                                    {{ $booking->user->name }}
+                                </p>
                             @endif
 
                             <div class="fx-meta">
@@ -109,6 +109,7 @@
                                 <strong>Purpose:</strong> {{ $booking->purpose }}
                             </p>
 
+                            {{-- Booking Actions --}}
                             <div class="fx-card-actions">
 
                                 <a href="{{ route('bookings.show', $booking) }}"
@@ -162,7 +163,9 @@
 
                             </div>
                         </div>
+
                     </article>
+
                 @endforeach
 
             </div>
@@ -175,6 +178,7 @@
 
             <div class="fx-empty">
                 <strong>No bookings found</strong>
+
                 <p>
                     {{ $isAdmin
                         ? 'There are currently no booking requests.'

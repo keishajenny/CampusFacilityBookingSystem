@@ -1,48 +1,58 @@
+
 @extends('layouts.app')
 
-@section('title', 'User Management')
+@section('title', 'User Management | Campus Facility Booking System')
 
 @section('content')
+
 <div class="users-page">
 
-    <!-- Top navigation bar for the User Management page -->
-    <div class="users-navbar">
-        <h1>Campus Facility Booking System</h1>
-        <a href="{{ route('dashboard') }}">Dashboard</a>
-    </div>
-
-    <!-- Main content section -->
     <div class="users-container">
 
-        <!-- Success message after create, update, or delete -->
+        {{-- Success Message --}}
         @if (session('success'))
             <div class="users-alert users-success">
                 {{ session('success') }}
             </div>
         @endif
 
-        <!-- Error message -->
+        {{-- Error Message --}}
         @if (session('error'))
             <div class="users-alert users-error">
                 {{ session('error') }}
             </div>
         @endif
 
-        <!-- Page heading and Add User button -->
+        {{-- Page Heading --}}
         <div class="users-heading">
+
             <div>
                 <h2>User Management</h2>
                 <p>Manage registered administrators and students.</p>
             </div>
 
-            <a href="{{ route('users.create') }}" class="users-button">
-                + Add New User
-            </a>
+            {{-- Page Actions --}}
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+
+                <a href="{{ route('dashboard') }}"
+                   class="fx-btn fx-btn-light">
+                    ← Back
+                </a>
+
+                <a href="{{ route('users.create') }}"
+                   class="users-button">
+                    + Add New User
+                </a>
+
+            </div>
+
         </div>
 
-        <!-- User table card -->
+        {{-- User Table --}}
         <div class="users-card">
+
             <table class="users-table">
+
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -54,32 +64,42 @@
                 </thead>
 
                 <tbody>
+
                     @forelse ($users as $user)
+
                         <tr>
-                            <!-- Row number with pagination support -->
+
+                            {{-- Number --}}
                             <td>
                                 {{ ($users->currentPage() - 1) * $users->perPage() + $loop->iteration }}
                             </td>
 
-                            <!-- User name -->
+                            {{-- Name --}}
                             <td>{{ $user->name }}</td>
 
-                            <!-- User email -->
+                            {{-- Email --}}
                             <td>{{ $user->email }}</td>
 
-                            <!-- User role badge -->
+                            {{-- Role --}}
                             <td>
                                 <span class="role-badge {{ $user->role === 'administrator' ? 'role-administrator' : 'role-student' }}">
                                     {{ ucfirst($user->role) }}
                                 </span>
                             </td>
 
-                            <!-- Action links -->
+                            {{-- Actions --}}
                             <td>
                                 <div class="users-actions">
-                                    <a href="{{ route('users.show', $user) }}" class="users-edit">View</a>
 
-                                    <a href="{{ route('users.edit', $user) }}" class="users-edit">Edit</a>
+                                    <a href="{{ route('users.show', $user) }}"
+                                       class="users-edit">
+                                        View
+                                    </a>
+
+                                    <a href="{{ route('users.edit', $user) }}"
+                                       class="users-edit">
+                                        Edit
+                                    </a>
 
                                     <form
                                         action="{{ route('users.destroy', $user) }}"
@@ -98,25 +118,35 @@
                                             Delete
                                         </button>
                                     </form>
+
                                 </div>
                             </td>
+
                         </tr>
+
                     @empty
-                        <!-- Message if no users exist -->
+
                         <tr>
                             <td colspan="5" style="text-align: center; padding: 20px;">
                                 No users found.
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
+
             </table>
 
-            <!-- Pagination section -->
+            {{-- Pagination --}}
             <div class="users-pagination">
                 {{ $users->links() }}
             </div>
+
         </div>
+
     </div>
+
 </div>
+
 @endsection

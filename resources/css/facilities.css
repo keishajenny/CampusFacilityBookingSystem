@@ -1,113 +1,256 @@
 /* ==================================================
    FILE: resources/css/facilities.css
    MODULE: Facility Management
-   PURPOSE: Colourful, self-contained styling for all
-   facility pages. Every class starts with "fx-" so it
-   never affects the Users pages or the dashboard.
+   PURPOSE: Facility pages, navigation, dashboard
+   modules and related styling.
 ================================================== */
 
-/* ---------- Colour themes (set on a card or page) ---------- */
+/* ---------- Colour themes ---------- */
 .fx-theme-indigo { --c1: #4f46e5; --c2: #818cf8; --soft: #e0e7ff; --ink: #3730a3; }
 .fx-theme-violet { --c1: #7c3aed; --c2: #c084fc; --soft: #f3e8ff; --ink: #6b21a8; }
 .fx-theme-teal   { --c1: #0d9488; --c2: #2dd4bf; --soft: #ccfbf1; --ink: #115e59; }
 .fx-theme-amber  { --c1: #f59e0b; --c2: #fcd34d; --soft: #fef3c7; --ink: #92400e; }
 .fx-theme-sky    { --c1: #0284c7; --c2: #38bdf8; --soft: #e0f2fe; --ink: #075985; }
 
-/* ---------- Page shell ---------- */
+/* ---------- Page & layout ---------- */
 .fx-page {
+    width: 100%;
     min-height: 100vh;
-    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 320px);
-    font-family: 'Instrument Sans', Arial, sans-serif;
-    color: #1e293b;
+    background: #F4F6FA;
+    color: #1F2937;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
 }
 
+.fx-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 32px 40px 60px;
+}
+
+/* ---------- Navigation ---------- */
 .fx-nav {
-    background: linear-gradient(120deg, #312e81, #4f46e5 55%, #0ea5e9);
-    color: white;
-    padding: 16px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding: 16px 5%;
+    color: white;
+    background: linear-gradient(120deg, #312e81, #4f46e5 55%, #0ea5e9);
 }
 
 .fx-nav h1 { font-size: 19px; font-weight: 700; }
 
-.fx-nav-links { display: flex; align-items: center; gap: 12px; }
+.fx-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
 .fx-nav a,
 .fx-nav button {
+    padding: 7px 14px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    background: rgba(255,255,255,.16);
     color: white;
-    text-decoration: none;
     font: inherit;
     font-size: 14px;
     font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none;
     cursor: pointer;
 }
 
 .fx-nav a:hover,
-.fx-nav button:hover { background: rgba(255, 255, 255, 0.28); }
+.fx-nav button:hover { background: rgba(255,255,255,.28); }
 
-.fx-container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 32px 24px 60px;
+/* ---------- University header navigation ---------- */
+.university-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-left: auto;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
 }
 
-/* ---------- Hero banner ---------- */
+.university-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    background: #F4F6FA;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.university-nav-link:hover {
+    background: #F8F3E8;
+    color: #162B4D;
+    border-color: #C69B3A;
+    transform: translateY(-1px);
+}
+
+.university-nav-link.active {
+    background: #162B4D;
+    color: white;
+    border-color: #162B4D;
+    box-shadow: 0 3px 9px rgba(22,43,77,.18);
+}
+
+.university-profile {
+    display: flex;
+    align-items: center;
+    padding: 8px 17px;
+    margin: 0 3px;
+    border: 1px solid #E9D9AF;
+    border-radius: 999px;
+    background: #F8F3E8;
+}
+
+.university-profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.4;
+}
+
+.university-user-name {
+    color: #162B4D;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.university-user-role {
+    color: #8A7650;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.university-logout {
+    padding: 10px 19px;
+    border: 1px solid #D8DEE8;
+    border-radius: 999px;
+    background: white;
+    color: #162B4D;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.university-logout:hover {
+    background: #162B4D;
+    color: white;
+    border-color: #162B4D;
+}
+
+/* ---------- Hero banner & statistics ---------- */
 .fx-hero {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
     padding: 28px 30px;
-    border-radius: 18px;
-    color: white;
-    background: linear-gradient(120deg, var(--c1, #4f46e5), var(--c2, #38bdf8));
-    box-shadow: 0 12px 30px -12px var(--c1, #4f46e5);
     margin-bottom: 26px;
+    border-top: 5px solid #C69B3A;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #162B4D, #254B75);
+    color: white;
+    box-shadow: 0 15px 35px rgba(22,43,77,.18);
 }
 
-.fx-hero h2 { font-size: 28px; font-weight: 700; line-height: 1.2; }
-.fx-hero p { margin-top: 6px; opacity: 0.92; font-size: 15px; }
+.fx-hero h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.fx-hero p {
+    margin-top: 6px;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 15px;
+    opacity: .92;
+}
 
 .fx-hero-icon {
+    margin-bottom: 8px;
     font-size: 42px;
     line-height: 1;
-    margin-bottom: 8px;
 }
 
-/* ---------- Stats ---------- */
-.fx-stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.fx-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
 .fx-stat {
     min-width: 108px;
     padding: 12px 16px;
+    border: 1px solid rgba(255,255,255,.35);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255,255,255,.2);
 }
 
-.fx-stat strong { display: block; font-size: 26px; line-height: 1.1; }
-.fx-stat span { font-size: 13px; opacity: 0.95; }
+.fx-stat strong {
+    display: block;
+    font-size: 26px;
+    line-height: 1.1;
+}
 
-/* ---------- Alerts ---------- */
+.fx-stat span { font-size: 13px; opacity: .95; }
+
+/* ---------- Alerts & status pills ---------- */
 .fx-alert {
     padding: 13px 18px;
-    border-radius: 12px;
     margin-bottom: 20px;
+    border-radius: 12px;
     font-size: 14px;
     font-weight: 500;
 }
 
 .fx-alert ul { padding-left: 18px; }
-.fx-alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
-.fx-alert-error { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+
+.fx-alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.fx-alert-error {
+    background: #ffe4e6;
+    color: #9f1239;
+    border: 1px solid #fda4af;
+}
+
+.fx-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: white;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .1px;
+    white-space: nowrap;
+}
+
+.fx-pill-available   { background: #E8F7F1; color: #087F65; }
+.fx-pill-unavailable { background: #FDECEE; color: #B42335; }
 
 /* ---------- Buttons ---------- */
 .fx-btn {
@@ -116,56 +259,71 @@
     justify-content: center;
     gap: 6px;
     padding: 10px 18px;
-    border-radius: 10px;
     border: 1px solid transparent;
-    background: #4f46e5;
+    border-radius: 10px;
+    background: #162B4D;
     color: white;
-    font: inherit;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s, transform 0.15s;
+    transition: background .15s, transform .15s;
 }
 
-.fx-btn:hover { background: #4338ca; }
-.fx-btn-light { background: white; color: #3730a3; border-color: #c7d2fe; }
-.fx-btn-light:hover { background: #eef2ff; }
-.fx-btn-white { background: white; color: #3730a3; }
-.fx-btn-white:hover { background: #eef2ff; }
-.fx-btn-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-.fx-btn-warn:hover { background: #fde68a; }
-.fx-btn-danger { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
-.fx-btn-danger:hover { background: #fecdd3; }
+.fx-btn:hover { background: #254B75; }
 .fx-btn-sm { padding: 7px 12px; font-size: 13px; }
 
-.fx-btn:focus-visible,
-.fx-nav a:focus-visible,
-.fx-nav button:focus-visible {
-    outline: 3px solid #f59e0b;
-    outline-offset: 2px;
+.fx-btn-light { background: white; color: #162B4D; border-color: #D8DEE8; }
+.fx-btn-light:hover { background: #F1F4F8; }
+
+.fx-btn-white { background: white; color: #3730a3; }
+.fx-btn-white:hover { background: #eef2ff; }
+
+.fx-btn-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.fx-btn-warn:hover { background: #fde68a; }
+
+.fx-btn-danger { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+.fx-btn-danger:hover { background: #fecdd3; }
+
+.fx-btn-danger-solid { background: #e11d48; color: white; }
+.fx-btn-danger-solid:hover { background: #be123c; }
+
+.fx-btn-book {
+    background: #087F65;
+    border-color: #087F65;
+    color: white;
+    transition: all .2s ease;
 }
 
-/* ---------- Filter bar ---------- */
+.fx-btn-book:hover {
+    background: #066B55;
+    border-color: #066B55;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ---------- Filter bar & facility cards ---------- */
 .fx-filter {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     padding: 14px;
     margin-bottom: 24px;
-    background: white;
+    border: 1px solid #E2E8F0;
     border-radius: 14px;
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.08);
+    background: white;
+    box-shadow: 0 5px 18px rgba(22,43,77,.06);
 }
 
 .fx-filter input,
 .fx-filter select {
     padding: 10px 14px;
-    border: 1px solid #c7d2fe;
+    border: 1px solid #D8DEE8;
     border-radius: 10px;
-    font: inherit;
-    font-size: 14px;
     background: white;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 14px;
 }
 
 .fx-filter input { flex: 1 1 240px; }
@@ -173,42 +331,78 @@
 .fx-filter input:focus,
 .fx-filter select:focus {
     outline: none;
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 3px #e0e7ff;
+    border-color: #C69B3A;
+    box-shadow: 0 0 0 3px rgba(198,155,58,.16);
 }
 
-/* ---------- Facility cards ---------- */
 .fx-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 22px;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+
+.fx-card,
+.fx-module {
+    background: white;
+    box-shadow: 0 6px 20px -8px rgba(30,41,59,.25);
+    transition: box-shadow .2s, transform .2s;
+}
+
+.fx-card:hover,
+.fx-module:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -12px var(--c1);
 }
 
 .fx-card {
     display: flex;
     flex-direction: column;
-    background: white;
-    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.25);
-    transition: box-shadow 0.2s, transform 0.2s;
+    border: 1px solid #E8ECF2;
+    border-radius: 18px;
 }
 
-.fx-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px -12px var(--c1);
+.fx-card-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: #E8ECF2;
 }
+
+.fx-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
+}
+
+.fx-card:hover .fx-card-image img { transform: scale(1.04); }
 
 .fx-card-top {
     position: relative;
     padding: 22px 20px 18px;
+    border-bottom: 3px solid #C69B3A;
+    background: linear-gradient(120deg, #162B4D, #254B75);
     color: white;
-    background: linear-gradient(135deg, var(--c1), var(--c2));
 }
 
 .fx-card-icon { font-size: 34px; line-height: 1; }
-.fx-card-top h3 { margin-top: 10px; font-size: 19px; font-weight: 700; }
-.fx-card-top .fx-pill { position: absolute; top: 16px; right: 16px; }
+
+.fx-card-top h3 {
+    margin-top: 10px;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.fx-card-top .fx-pill {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
 
 .fx-card-body {
     display: flex;
@@ -218,7 +412,11 @@
     padding: 18px 20px 20px;
 }
 
-.fx-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 .fx-chip {
     display: inline-block;
@@ -231,13 +429,13 @@
 }
 
 .fx-desc {
+    display: -webkit-box;
+    overflow: hidden;
     color: #64748b;
     font-size: 14px;
     line-height: 1.5;
-    display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 .fx-card-actions {
@@ -248,59 +446,80 @@
     padding-top: 6px;
 }
 
-.fx-card-actions form { margin: 0; }
+.fx-card-actions form,
+.fx-actions form,
+.fx-confirm-actions form { margin: 0; }
 
-/* ---------- Status pills ---------- */
-.fx-pill {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    background: white;
-}
-
-.fx-pill-available { color: #047857; }
-.fx-pill-unavailable { color: #be123c; }
-
-/* ---------- Empty state ---------- */
 .fx-empty {
-    text-align: center;
     padding: 50px 20px;
-    background: white;
     border-radius: 18px;
+    background: white;
     color: #64748b;
+    text-align: center;
 }
 
-.fx-empty strong { display: block; font-size: 18px; color: #1e293b; margin-bottom: 6px; }
+.fx-empty strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #1e293b;
+    font-size: 18px;
+}
 
-/* ---------- Detail page ---------- */
+/* ---------- Detail & booking ---------- */
 .fx-panel {
-    background: white;
-    border-radius: 18px;
+    display: block;
+    width: 100%;
+    max-width: none;
     padding: 26px;
-    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.2);
+    border-radius: 18px;
+    background: white;
+    box-sizing: border-box;
+    box-shadow: 0 6px 20px -8px rgba(30,41,59,.2);
 }
 
-.fx-tiles {
+.fx-panel > .fx-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-    margin-bottom: 22px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 0 0 26px;
 }
 
-.fx-tile {
-    padding: 16px 18px;
+.fx-panel > .fx-tiles .fx-tile {
+    width: 100%;
+    min-width: 0;
+    min-height: 115px;
+    padding: 20px;
     border-radius: 14px;
     background: var(--soft);
     color: var(--ink);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
 }
 
-.fx-tile small { display: block; font-size: 12px; font-weight: 600; opacity: 0.8; margin-bottom: 4px; }
+.fx-tile small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .8;
+}
+
 .fx-tile strong { font-size: 18px; }
 
-.fx-panel h4 { font-size: 15px; margin-bottom: 8px; }
-.fx-panel p { color: #475569; line-height: 1.65; max-width: 70ch; }
+.fx-panel > .fx-tiles .fx-tile strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 17px;
+}
+
+.fx-panel h4 { margin-bottom: 8px; font-size: 15px; }
+
+.fx-panel p {
+    max-width: 70ch;
+    color: #475569;
+    line-height: 1.65;
+}
 
 .fx-actions {
     display: flex;
@@ -310,19 +529,312 @@
     margin-top: 26px;
 }
 
-.fx-actions form { margin: 0; }
+.fx-detail-hero { align-items: center; }
+.fx-detail-heading { min-width: 0; }
+.fx-detail-image { display: none !important; }
+.fx-detail-hero .fx-hero-icon { margin-bottom: 8px; font-size: 30px; }
+
+.fx-booking-hero { min-height: 155px; }
+.fx-booking-hero h2 { margin: 0; }
+.fx-booking-hero p { margin-top: 8px; }
+
+.fx-booking-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #E8D39B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.fx-booking-form-panel,
+.fx-booking-schedule { margin: 0 auto 24px; }
+.fx-booking-form-panel { max-width: 900px; }
+.fx-booking-schedule { padding: 26px; }
+
+.fx-booking-section-heading,
+.fx-schedule-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.fx-booking-section-heading {
+    margin-bottom: 22px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #E8ECF2;
+}
+
+.fx-booking-section-heading h3,
+.fx-schedule-heading h3 {
+    margin: 0 0 5px;
+    color: #162B4D;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.fx-booking-section-heading p,
+.fx-schedule-heading p {
+    margin: 0;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.fx-schedule-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.fx-detail-schedule .fx-schedule-filter { margin: 0; }
+
+.fx-schedule-filter label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.fx-schedule-filter input {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #D8DEE8;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #1F2937;
+    font: inherit;
+    font-size: 13px;
+}
+
+.fx-schedule-facility,
+.fx-booking-selected {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid #DCE5EF;
+    border-radius: 13px;
+    background: #F4F7FB;
+}
+
+.fx-schedule-facility { margin-bottom: 18px; }
+.fx-booking-selected { margin-bottom: 24px; }
+
+.fx-schedule-facility img {
+    width: 105px;
+    height: 76px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.fx-booking-selected > img {
+    width: 125px;
+    height: 90px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.fx-schedule-facility h4,
+.fx-booking-selected-info h4 {
+    margin: 0 0 5px;
+    color: #162B4D;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.fx-schedule-facility p,
+.fx-booking-selected-info p {
+    margin: 3px 0;
+    color: #64748B;
+    font-size: 12px;
+}
+
+.fx-booking-selected-info { flex: 1; min-width: 0; }
+.fx-booking-selected .fx-pill { align-self: flex-start; }
+
+.fx-schedule-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 12px;
+}
+
+.fx-schedule-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fx-schedule-legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.fx-schedule-legend .is-open,
+.fx-schedule-slot.is-open { background: #DDF3E9; }
+
+.fx-schedule-legend .is-pending,
+.fx-schedule-slot.is-pending { background: #F8E7B8; }
+
+.fx-schedule-legend .is-approved { background: #9BC5F2; }
+.fx-schedule-slot.is-approved { background: #9BC5F2; }
+
+.fx-detail-schedule .fx-schedule-legend .is-approved,
+.fx-detail-schedule .fx-schedule-slot.is-approved { background: #E05252; }
+
+.fx-schedule-scroll {
+    overflow-x: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.fx-detail-schedule .fx-schedule-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.fx-schedule-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 5px;
+    background: #F8FAFC;
+}
+
+.fx-detail-schedule .fx-schedule-table {
+    min-width: 0;
+    table-layout: fixed;
+    border-spacing: 4px;
+    background: #17263D;
+}
+
+.fx-schedule-table th {
+    padding: 10px 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.fx-schedule-table th:first-child { width: 180px; text-align: left; }
+
+.fx-schedule-table tbody th {
+    padding: 12px;
+    color: #162B4D;
+    font-size: 13px;
+}
+
+.fx-schedule-table tbody th small {
+    display: block;
+    margin-top: 4px;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.fx-detail-schedule .fx-schedule-table th {
+    padding: 9px 2px;
+    color: #FFFFFF;
+}
+
+.fx-detail-schedule .fx-schedule-table th:first-child { width: 17%; }
+.fx-detail-schedule .fx-schedule-table tbody th {
+    padding: 10px 8px;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+
+.fx-detail-schedule .fx-schedule-table tbody th small { color: #CBD5E1; }
+
+.fx-schedule-slot {
+    display: block;
+    min-width: 38px;
+    height: 42px;
+    border-radius: 7px;
+}
+
+.fx-detail-schedule .fx-schedule-slot {
+    width: 100%;
+    min-width: 0;
+}
+
+.fx-schedule-note {
+    margin-top: 12px;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.fx-detail-schedule .fx-schedule-note { margin-bottom: 0; }
+
+.fx-detail-schedule {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 24px 0 28px;
+    padding: 24px;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    background: #F8FAFC;
+    box-sizing: border-box;
+}
+
+.fx-detail-description { margin-top: 24px; }
+.fx-detail-description h4 { margin-bottom: 8px; color: #162B4D; font-size: 17px; }
+.fx-detail-description p { color: #64748B; line-height: 1.7; }
+
+.fx-booking-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fx-booking-form-panel .fx-field { margin-bottom: 19px; }
+.fx-booking-form-panel .fx-field label { color: #334155; }
+
+.fx-booking-form-panel .fx-field input,
+.fx-booking-form-panel .fx-field select,
+.fx-booking-form-panel .fx-field textarea {
+    border-color: #D8DEE8;
+    background: #FFFFFF;
+    color: #1F2937;
+}
+
+.fx-booking-form-panel .fx-field input:focus,
+.fx-booking-form-panel .fx-field select:focus,
+.fx-booking-form-panel .fx-field textarea:focus {
+    border-color: #C69B3A;
+    box-shadow: 0 0 0 3px rgba(198,155,58,.16);
+}
+
+.fx-booking-actions {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #E8ECF2;
+}
 
 /* ---------- Forms ---------- */
 .fx-form { max-width: 720px; }
-
 .fx-field { margin-bottom: 20px; }
 
 .fx-field label {
     display: block;
     margin-bottom: 7px;
+    color: #3730a3;
     font-size: 14px;
     font-weight: 600;
-    color: #3730a3;
 }
 
 .fx-field input,
@@ -332,9 +844,9 @@
     padding: 12px 14px;
     border: 1px solid #c7d2fe;
     border-radius: 10px;
+    background: #fafaff;
     font: inherit;
     font-size: 14px;
-    background: #fafaff;
 }
 
 .fx-field textarea { resize: vertical; }
@@ -348,56 +860,140 @@
     box-shadow: 0 0 0 3px #e0e7ff;
 }
 
-.fx-error { color: #be123c; font-size: 13px; margin-top: 6px; }
-
-.fx-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
-
-/* ---------- Motion + responsive ---------- */
-@media (prefers-reduced-motion: reduce) {
-    .fx-card, .fx-btn { transition: none; }
-    .fx-card:hover { transform: none; }
+.fx-error {
+    margin-top: 6px;
+    color: #be123c;
+    font-size: 13px;
 }
 
-@media (max-width: 640px) {
-    .fx-container { padding: 22px 14px 40px; }
-    .fx-hero { padding: 22px 20px; }
-    .fx-hero h2 { font-size: 23px; }
-    .fx-nav h1 { font-size: 16px; }
-    .fx-row { grid-template-columns: 1fr; }
+.fx-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
 }
 
+/* ---------- Admin dashboard modules ---------- */
+.fx-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
 
-/* ==================================================
-   LOGIN PAGE + ADMIN DASHBOARD (merged from theme.css)
-================================================== */
+.fx-module {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-top: 6px solid var(--c1);
+    border-radius: 18px;
+}
 
-/* ---------- Login page ---------- */
-body.auth-page {
+.fx-module-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    font-size: 26px;
+}
+
+.fx-module h3 {
+    color: var(--ink);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.fx-module p {
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.fx-module .fx-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    background: var(--c1);
+}
+
+.fx-module .fx-btn:hover { filter: brightness(.92); }
+.fx-module-soon { opacity: .75; }
+
+.fx-soon-tag {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ---------- Delete confirmation ---------- */
+.fx-confirm {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 40px);
+    max-width: 400px;
+    height: fit-content;
+    margin: auto;
+    padding: 30px 28px 26px;
+    border: none;
+    border-top: 6px solid #e11d48;
+    border-radius: 18px;
+    color: #1e293b;
+    background: white;
     font-family: 'Instrument Sans', Arial, sans-serif;
-    background:
-        radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.55), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.5), transparent 45%),
-        linear-gradient(135deg, #312e81, #4f46e5 55%, #0ea5e9);
+    text-align: center;
+    box-shadow: 0 30px 70px -20px rgba(30,27,75,.6);
 }
 
-.auth-page .login-container {
-    border-radius: 22px;
-    padding: 42px 38px 34px;
-    box-shadow: 0 25px 60px -20px rgba(30, 27, 75, 0.7);
-    border-top: 6px solid #f59e0b;
+.fx-confirm::backdrop {
+    background: rgba(30,27,75,.55);
+    backdrop-filter: blur(2px);
 }
 
-.auth-page .header::before {
-    content: '🏫';
-    display: block;
-    font-size: 46px;
+.fx-confirm-icon {
+    margin-bottom: 10px;
+    font-size: 40px;
     line-height: 1;
-    margin-bottom: 12px;
 }
 
-.auth-page .header h1 { color: #3730a3; font-weight: 700; }
+.fx-confirm h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
 
+.fx-confirm p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.fx-confirm p strong { color: #1e293b; }
+
+.fx-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ---------- Login page styles retained ---------- */
+.auth-page .login-container {
+    padding: 42px 38px 34px;
+    border-top: 6px solid #f59e0b;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px -20px rgba(30,27,75,.7);
+}
+
+.auth-page .header h1,
 .auth-page .form-group label { color: #3730a3; }
+
+.auth-page .header h1 { font-weight: 700; }
 
 .auth-page .form-group input[type="email"],
 .auth-page .password-wrapper input {
@@ -413,147 +1009,141 @@ body.auth-page {
 
 .auth-page .password-toggle:hover { color: #4f46e5; }
 
-.auth-page .login-submit {
-    border-radius: 10px;
-    background: linear-gradient(120deg, #4f46e5, #0ea5e9);
-    font-family: inherit;
-    transition: filter 0.15s;
-}
-
-.auth-page .login-submit:hover {
-    background: linear-gradient(120deg, #4338ca, #0284c7);
-    filter: brightness(1.05);
-}
-
-.auth-page .login-submit:focus-visible {
-    outline: 3px solid #f59e0b;
-    outline-offset: 2px;
-}
-
-.auth-page .alert {
-    background: #ffe4e6;
-    color: #9f1239;
-    border: 1px solid #fda4af;
-    border-radius: 10px;
-}
-
-/* ---------- Admin dashboard: module cards ---------- */
-.fx-modules {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 22px;
-}
-
-.fx-module {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px;
-    background: white;
-    border-radius: 18px;
-    border-top: 6px solid var(--c1);
-    box-shadow: 0 6px 20px -8px rgba(30, 41, 59, 0.25);
-    transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.fx-module:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 32px -12px var(--c1);
-}
-
-.fx-module-icon {
-    display: grid;
-    place-items: center;
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--c1), var(--c2));
-    font-size: 26px;
-}
-
-.fx-module h3 { font-size: 19px; font-weight: 700; color: var(--ink); }
-
-.fx-module p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.55;
-    margin-bottom: 8px;
-}
-
-.fx-module .fx-btn {
-    align-self: flex-start;
-    margin-top: auto;
-    background: var(--c1);
-}
-
-.fx-module .fx-btn:hover { filter: brightness(0.92); }
-
-.fx-module-soon { opacity: 0.75; }
-
-.fx-soon-tag {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--soft);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 700;
+/* ---------- Focus & reduced motion ---------- */
+.fx-btn:focus-visible,
+.fx-nav a:focus-visible,
+.fx-nav button:focus-visible,
+.fx-filter input:focus-visible,
+.fx-filter select:focus-visible,
+.university-navigation a:focus-visible,
+.university-logout:focus-visible {
+    outline: 3px solid rgba(198,155,58,.5);
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fx-module, .auth-page .login-submit { transition: none; }
+    .fx-card,
+    .fx-btn,
+    .fx-module,
+    .fx-card-image img { transition: none; }
+
+    .fx-card:hover,
     .fx-module:hover { transform: none; }
 }
 
-@media (max-width: 480px) {
-    .auth-page .login-container { padding: 32px 22px 26px; }
+/* ---------- Responsive layout ---------- */
+@media (max-width: 768px) {
+    .fx-container { padding: 22px 18px 40px; }
+    .fx-panel > .fx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fx-detail-schedule { padding: 18px 12px; }
+    .fx-detail-schedule .fx-schedule-table th { font-size: 10px; }
+    .fx-detail-schedule .fx-schedule-slot { height: 34px; }
 }
 
+@media (max-width: 640px) {
+    .fx-container { padding: 22px 14px 40px; }
+    .fx-hero { padding: 22px 20px; }
+    .fx-hero h2 { font-size: 23px; }
+    .fx-nav h1 { font-size: 16px; }
+    .fx-row { grid-template-columns: 1fr; }
 
-/* ==================================================
-   DELETE CONFIRMATION (HTML popover, no JavaScript)
-================================================== */
+    .university-navigation {
+        justify-content: center;
+        width: 100%;
+        gap: 7px;
+    }
 
-.fx-btn-danger-solid {
-    background: #e11d48;
+    .university-nav-link {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .fx-booking-schedule { padding: 18px 14px; }
+
+    .fx-booking-section-heading,
+    .fx-schedule-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fx-schedule-facility { align-items: flex-start; }
+    .fx-schedule-facility img { width: 82px; height: 68px; }
+
+    .fx-booking-selected { align-items: flex-start; flex-wrap: wrap; }
+    .fx-booking-selected > img { width: 100%; height: 165px; }
+
+    .fx-booking-time-grid { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (max-width: 480px) {
+    .fx-container { padding: 18px 12px 35px; }
+    .fx-grid { grid-template-columns: 1fr; }
+    .fx-card-image { height: 165px; }
+    .auth-page .login-container { padding: 32px 22px 26px; }
+
+    .fx-panel { padding: 16px 12px; }
+    .fx-panel > .fx-tiles { grid-template-columns: 1fr; }
+    .fx-detail-schedule .fx-schedule-table { border-spacing: 2px; }
+    .fx-detail-schedule .fx-schedule-table th { padding: 6px 1px; font-size: 9px; }
+    .fx-detail-schedule .fx-schedule-table th:first-child { width: 20%; }
+    .fx-detail-schedule .fx-schedule-slot { height: 27px; }
+}
+
+/* ==========================================
+   MY BOOKINGS - MATCH FACILITY CARD DESIGN
+========================================== */
+
+.fx-booking-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #E8ECF2;
+    border-radius: 18px;
+}
+
+/* Facility Image */
+.fx-booking-card .fx-card-image {
+    width: 100%;
+    height: 190px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: #E8ECF2;
+}
+
+.fx-booking-card .fx-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Navy Header - Same as Facilities */
+.fx-booking-card .fx-card-top {
+    position: relative;
+    padding: 22px 20px 18px;
+    border-bottom: 3px solid #C69B3A;
+    background: linear-gradient(120deg, #162B4D, #254B75);
     color: white;
 }
 
-.fx-btn-danger-solid:hover { background: #be123c; }
-
-.fx-confirm {
-    width: calc(100% - 40px);
-    max-width: 400px;
-    padding: 30px 28px 26px;
-    border: none;
-    border-top: 6px solid #e11d48;
-    border-radius: 18px;
-    text-align: center;
-    color: #1e293b;
-    font-family: 'Instrument Sans', Arial, sans-serif;
-    box-shadow: 0 30px 70px -20px rgba(30, 27, 75, 0.6);
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    height: fit-content;
+/* Facility Name - Same Typography */
+.fx-booking-card .fx-card-top h3 {
+    margin-top: 10px;
+    padding: 0;
+    color: white;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: normal;
 }
 
-.fx-confirm::backdrop {
-    background: rgba(30, 27, 75, 0.55);
-    backdrop-filter: blur(2px);
+/* Booking Status */
+.fx-booking-card .fx-card-top .fx-pill {
+    position: absolute;
+    top: 16px;
+    right: 16px;
 }
-
-.fx-confirm-icon { font-size: 40px; line-height: 1; margin-bottom: 10px; }
-.fx-confirm h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-.fx-confirm p { color: #64748b; font-size: 14px; line-height: 1.55; }
-.fx-confirm p strong { color: #1e293b; }
-
-.fx-confirm-actions {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.fx-confirm-actions form { margin: 0; }

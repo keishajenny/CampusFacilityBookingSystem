@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Facility;
+use App\Models\Booking;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -33,7 +34,10 @@ class FacilityController extends Controller
             'description' => ['nullable', 'string', 'max:2000'],
             'status' => [
                 'required',
-                Rule::in([Facility::STATUS_AVAILABLE, Facility::STATUS_UNAVAILABLE]),
+                Rule::in([
+                    Facility::STATUS_AVAILABLE,
+                    Facility::STATUS_UNAVAILABLE,
+                ]),
             ],
         ];
     }
@@ -56,7 +60,10 @@ class FacilityController extends Controller
         $stats = [
             'total' => Facility::count(),
             'available' => Facility::available()->count(),
-            'unavailable' => Facility::where('status', Facility::STATUS_UNAVAILABLE)->count(),
+            'unavailable' => Facility::where(
+                'status',
+                Facility::STATUS_UNAVAILABLE
+            )->count(),
         ];
 
         return view('facilities.index', compact('facilities', 'stats'));
@@ -87,11 +94,34 @@ class FacilityController extends Controller
     }
 
     /**
-     * Display an individual facility (administrators and students).
+     * Display an individual facility and its availability schedule.
      */
-    public function show(Facility $facility)
+    public function show(Request $request, Facility $facility)
     {
-        return view('facilities.show', compact('facility'));
+        // Validate the selected schedule date.
+        $validated = $request->validate([
+            'schedule_date' => ['nullable', 'date'],
+        ]);
+
+        // Use today's date when no date is selected.
+        $selectedDate = $validated['schedule_date'] ?? now()->toDateString();
+
+        // Retrieve pending and approved bookings for this facility and date.
+        $scheduleBookings = Booking::query()
+            ->where('facility_id', $facility->id)
+            ->whereDate('booking_date', $selectedDate)
+            ->whereIn('status', [
+                Booking::STATUS_PENDING,
+                Booking::STATUS_APPROVED,
+            ])
+            ->orderBy('start_time')
+            ->get();
+
+        return view('facilities.show', compact(
+            'facility',
+            'selectedDate',
+            'scheduleBookings'
+        ));
     }
 
     /**
