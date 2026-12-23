@@ -67,6 +67,27 @@ class Facility extends Model
         };
     }
 
+
+    /**
+     * Image filename shared by the facility list, detail and booking pages.
+     * The image files are stored in public/images/facilities.
+     */
+    public function getImageAttribute(): ?string
+    {
+        $name = strtolower($this->name);
+
+        return match (true) {
+            str_contains($name, 'classroom') => 'classroom-201.png',
+            str_contains($name, 'network') => 'network-lab.png',
+            str_contains($name, 'computer') => 'computer-lab-1.png',
+            str_contains($name, 'auditorium'),
+            str_contains($name, 'hall') => 'main-auditorium.png',
+            str_contains($name, 'meeting') && str_contains($name, '2') => 'meeting-room-2.png',
+            str_contains($name, 'meeting') => 'meeting-room-1.png',
+            default => null,
+        };
+    }
+
     public function isAvailable(): bool
     {
         return $this->status === self::STATUS_AVAILABLE;

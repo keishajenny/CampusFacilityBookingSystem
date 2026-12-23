@@ -5,18 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login | Campus Facility Booking System</title>
+    <title>Sign In | Campus Facility Booking</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="auth-page">
+<body
+    class="auth-page"
+    style="--login-background: url('{{ asset('images/login-background.jpg') }}');"
+>
 
     <div class="login-container">
 
         <div class="header">
+
+            <!-- University Logo -->
+            <div class="university-logo">
+                <img
+                    src="{{ asset('images/university-logo.png') }}"
+                    alt="University Logo"
+                >
+            </div>
+
             <h1>Campus Facility Booking</h1>
-            <p>Sign in to access your account</p>
+
+            <p>Sign in to book campus facilities</p>
         </div>
 
         @if ($errors->any())
@@ -36,7 +51,7 @@
                     id="email"
                     name="email"
                     value="{{ old('email') }}"
-                    placeholder="Enter your email"
+                    placeholder="Enter your university email"
                     required
                     autofocus
                 >
@@ -54,7 +69,6 @@
                         required
                     >
 
-                    <!-- Normal eye icon -->
                     <button
                         type="button"
                         class="password-toggle"
@@ -73,7 +87,6 @@
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
 
-                        <!-- Slashed eye icon -->
                         <svg
                             id="eyeClosed"
                             xmlns="http://www.w3.org/2000/svg"
@@ -108,7 +121,7 @@
         </form>
 
         <div class="footer">
-            Campus Facility Booking System
+            Please sign in with your university account to continue.
         </div>
 
     </div>

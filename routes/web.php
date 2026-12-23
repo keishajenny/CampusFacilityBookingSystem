@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FacilityController;
+use App\Http\Controllers\BookingController;
+use App\Models\Booking;
 
 // Homepage: redirect users according to their role.
 Route::get('/', function () {
@@ -38,6 +40,22 @@ Route::middleware('auth')->group(function () {
             403
         );
 
+        $upcomingBookings = Booking::query()
+            ->join('facilities', 'bookings.facility_id', '=', 'facilities.id')
+            ->whereDate('bookings.booking_date', '>=', now()->toDateString())
+            ->whereIn('bookings.status', [
+                Booking::STATUS_PENDING,
+                Booking::STATUS_APPROVED,
+            ])
+            ->orderBy('bookings.booking_date')
+            ->orderBy('bookings.start_time')
+            ->select(
+                'bookings.*',
+                'facilities.name as facility_name'
+            )
+            ->limit(4)
+            ->get();
+
         return view('dashboard');
     })->name('dashboard');
 
@@ -51,4 +69,27 @@ Route::middleware('auth')->group(function () {
     )->name('facilities.toggle-status');
 
     Route::resource('facilities', FacilityController::class);
+
+    // Booking Management.
+    // User booking actions.
+    Route::patch('bookings/{booking}/cancel', [BookingController::class, 'cancel'])
+        ->name('bookings.cancel');
+
+    // Administrator booking actions.
+    Route::patch('bookings/{booking}/approve', [BookingController::class, 'approve'])
+        ->name('bookings.approve');
+
+    Route::patch('bookings/{booking}/reject', [BookingController::class, 'reject'])
+        ->name('bookings.reject');
+
+    // Administrator delete booking.
+    Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])
+        ->name('bookings.destroy');
+
+    // Administrator schedule.
+    Route::get('/schedule', [BookingController::class, 'schedule'])
+        ->name('schedule.index');
+
+    Route::resource('bookings', BookingController::class)
+        ->except(['destroy']);
 });
