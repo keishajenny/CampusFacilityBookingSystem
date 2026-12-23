@@ -138,14 +138,17 @@ class BookingController extends Controller
                 'after_or_equal:today',
             ],
             'start_time' => [
-                'required',
-                'date_format:H:i',
-            ],
-            'end_time' => [
-                'required',
-                'date_format:H:i',
-                'after:start_time',
-            ],
+    'required',
+    'date_format:H:i',
+    'in:08:00,09:00,10:00,11:00,12:00,13:00,14:00,15:00,16:00,17:00',
+],
+
+'end_time' => [
+    'required',
+    'date_format:H:i',
+    'in:09:00,10:00,11:00,12:00,13:00,14:00,15:00,16:00,17:00,18:00',
+    'after:start_time',
+],
             'purpose' => [
                 'required',
                 'string',
@@ -365,4 +368,19 @@ class BookingController extends Controller
             ->route('bookings.index')
             ->with('success', 'Booking rejected successfully.');
     }
+
+    /**
+     * Administrator delete a booking.
+     */
+    public function destroy(Booking $booking)
+    {
+        $this->authorizeAdministrator();
+
+        $booking->delete();
+
+        return redirect()
+            ->route('bookings.index')
+            ->with('success', 'Booking deleted successfully.');
+    }
+
 }

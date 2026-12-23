@@ -86,19 +86,61 @@
                     @error('booking_date') <span class="fx-error">{{ $message }}</span> @enderror
                 </div>
 
-                <div class="fx-booking-time-grid">
-                    <div class="fx-field">
-                        <label for="start_time">Start Time</label>
-                        <input type="time" name="start_time" id="start_time" value="{{ old('start_time') }}" required>
-                        @error('start_time') <span class="fx-error">{{ $message }}</span> @enderror
-                    </div>
+                
 
-                    <div class="fx-field">
-                        <label for="end_time">End Time</label>
-                        <input type="time" name="end_time" id="end_time" value="{{ old('end_time') }}" required>
-                        @error('end_time') <span class="fx-error">{{ $message }}</span> @enderror
-                    </div>
-                </div>
+<div class="fx-booking-time-grid">
+
+    {{-- Start Time --}}
+    <div class="fx-field">
+        <label for="start_time">Start Time</label>
+
+        <select name="start_time" id="start_time" required>
+            <option value="">Select start time</option>
+
+            @for ($hour = 8; $hour <= 17; $hour++)
+                @php
+                    $time = sprintf('%02d:00', $hour);
+                @endphp
+
+                <option value="{{ $time }}"
+                    @selected(old('start_time') === $time)>
+                    {{ $time }}
+                </option>
+            @endfor
+        </select>
+
+        @error('start_time')
+            <span class="fx-error">{{ $message }}</span>
+        @enderror
+    </div>
+
+    {{-- End Time --}}
+    <div class="fx-field">
+        <label for="end_time">End Time</label>
+
+        <select name="end_time" id="end_time" required>
+            <option value="">Select end time</option>
+
+            @for ($hour = 9; $hour <= 18; $hour++)
+                @php
+                    $time = sprintf('%02d:00', $hour);
+                @endphp
+
+                <option value="{{ $time }}"
+                    @selected(old('end_time') === $time)>
+                    {{ $time }}
+                </option>
+            @endfor
+        </select>
+
+        @error('end_time')
+            <span class="fx-error">{{ $message }}</span>
+        @enderror
+    </div>
+
+</div>
+
+
 
                 <div class="fx-field">
                     <label for="purpose">Purpose of Booking</label>

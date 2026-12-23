@@ -10,15 +10,6 @@
 
 <div class="fx-page">
 
-    <nav class="fx-nav">
-        <h1>Campus Facility Booking</h1>
-
-        <div class="fx-nav-links">
-            <a href="{{ route('bookings.index') }}">All Bookings</a>
-            <a href="{{ route('facilities.index') }}">Facilities</a>
-        </div>
-    </nav>
-
     <main class="fx-container">
 
         @if (session('success'))
