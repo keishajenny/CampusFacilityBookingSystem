@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Bookings | Campus Facility Booking System')
@@ -12,21 +13,25 @@
 
     <main class="fx-container">
 
+        {{-- Success Message --}}
         @if (session('success'))
             <div class="fx-alert fx-alert-success">
                 {{ session('success') }}
             </div>
         @endif
 
+        {{-- Error Message --}}
         @if (session('error'))
             <div class="fx-alert fx-alert-error">
                 {{ session('error') }}
             </div>
         @endif
 
+        {{-- Page Header --}}
         <section class="fx-hero">
             <div>
                 <h2>Booking Management</h2>
+
                 <p>
                     {{ $isAdmin
                         ? 'Review and manage campus facility booking requests.'
@@ -43,6 +48,7 @@
             </div>
         </section>
 
+        {{-- Booking Cards --}}
         @if ($bookings->count())
 
             <div class="fx-grid">
@@ -53,6 +59,7 @@
 
                         {{-- Facility Image --}}
                         <div class="fx-card-image">
+
                             @if ($booking->facility->image)
                                 <img
                                     src="{{ asset('images/facilities/' . $booking->facility->image) }}"
@@ -64,6 +71,7 @@
                                     Image not available
                                 </div>
                             @endif
+
                         </div>
 
                         {{-- Facility Header --}}
@@ -94,6 +102,7 @@
                             @endif
 
                             <div class="fx-meta">
+
                                 <span class="fx-chip">
                                     📅 {{ $booking->booking_date->format('d M Y') }}
                                 </span>
@@ -103,44 +112,60 @@
                                     -
                                     {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
                                 </span>
+
                             </div>
 
                             <p class="fx-desc">
-                                <strong>Purpose:</strong> {{ $booking->purpose }}
+                                <strong>Purpose:</strong>
+                                {{ $booking->purpose }}
                             </p>
 
                             {{-- Booking Actions --}}
                             <div class="fx-card-actions">
 
-                                <a href="{{ route('bookings.show', $booking) }}"
-                                   class="fx-btn fx-btn-sm">
+                                {{-- View Details --}}
+                                <a
+                                    href="{{ route('bookings.show', $booking) }}"
+                                    class="fx-btn fx-btn-sm"
+                                >
                                     View Details
                                 </a>
 
+                                {{-- Student Actions --}}
                                 @if (! $isAdmin && $booking->status === 'pending')
 
-                                    <a href="{{ route('bookings.edit', $booking) }}"
-                                       class="fx-btn fx-btn-sm fx-btn-light">
+                                    <a
+                                        href="{{ route('bookings.edit', $booking) }}"
+                                        class="fx-btn fx-btn-sm fx-btn-light"
+                                    >
                                         Edit
                                     </a>
 
-                                    <form method="POST"
-                                          action="{{ route('bookings.cancel', $booking) }}"
-                                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('bookings.cancel', $booking) }}"
+                                        onsubmit="return confirm('Are you sure you want to cancel this booking?');"
+                                    >
                                         @csrf
                                         @method('PATCH')
 
-                                        <button type="submit" class="fx-btn fx-btn-sm fx-btn-light">
+                                        <button
+                                            type="submit"
+                                            class="fx-btn fx-btn-sm fx-btn-light"
+                                        >
                                             Cancel
                                         </button>
                                     </form>
 
                                 @endif
 
+                                {{-- Administrator Approve and Reject --}}
                                 @if ($isAdmin && $booking->status === 'pending')
 
-                                    <form method="POST"
-                                          action="{{ route('bookings.approve', $booking) }}">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('bookings.approve', $booking) }}"
+                                    >
                                         @csrf
                                         @method('PATCH')
 
@@ -149,19 +174,46 @@
                                         </button>
                                     </form>
 
-                                    <form method="POST"
-                                          action="{{ route('bookings.reject', $booking) }}">
+                                    <form
+                                        method="POST"
+                                        action="{{ route('bookings.reject', $booking) }}"
+                                    >
                                         @csrf
                                         @method('PATCH')
 
-                                        <button type="submit" class="fx-btn fx-btn-sm fx-btn-light">
+                                        <button
+                                            type="submit"
+                                            class="fx-btn fx-btn-sm fx-btn-light"
+                                        >
                                             Reject
                                         </button>
                                     </form>
 
                                 @endif
 
+                                {{-- Administrator Delete Booking --}}
+                                @if ($isAdmin)
+
+                                    <form
+                                        method="POST"
+                                        action="{{ route('bookings.destroy', $booking) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this booking? This action cannot be undone.');"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="fx-btn fx-btn-sm fx-btn-light"
+                                        >
+                                            Delete Booking
+                                        </button>
+                                    </form>
+
+                                @endif
+
                             </div>
+
                         </div>
 
                     </article>
@@ -170,13 +222,16 @@
 
             </div>
 
+            {{-- Pagination --}}
             <div style="margin-top: 28px;">
                 {{ $bookings->links() }}
             </div>
 
         @else
 
+            {{-- Empty State --}}
             <div class="fx-empty">
+
                 <strong>No bookings found</strong>
 
                 <p>
@@ -190,11 +245,13 @@
                         Make Your First Booking
                     </a>
                 @endunless
+
             </div>
 
         @endif
 
     </main>
+
 </div>
 
 @endsection

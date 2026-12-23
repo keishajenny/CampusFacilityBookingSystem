@@ -69,11 +69,17 @@ Route::middleware('auth')->group(function () {
     // User booking actions
     Route::patch('bookings/{booking}/cancel', [BookingController::class, 'cancel'])
         ->name('bookings.cancel');
+
     // Administrator booking actions
     Route::patch('bookings/{booking}/approve', [BookingController::class, 'approve'])
         ->name('bookings.approve');
     Route::patch('bookings/{booking}/reject', [BookingController::class, 'reject'])
         ->name('bookings.reject');
+
+    // Administrator delete booking
+    Route::delete('bookings/{booking}', [BookingController::class, 'destroy'])
+        ->name('bookings.destroy');
+
     // Administrator Schedule
     Route::get('/schedule', [BookingController::class, 'schedule'])
         ->name('schedule.index');
