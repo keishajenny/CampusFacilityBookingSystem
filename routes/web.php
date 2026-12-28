@@ -62,4 +62,4 @@ Route::middleware('auth')->group(function () {
         ->name('bookings.reject');
     Route::resource('bookings', BookingController::class)
         ->except(['destroy']);
-});
+        });
