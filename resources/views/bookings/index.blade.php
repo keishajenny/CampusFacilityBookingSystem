@@ -10,7 +10,6 @@
 @endphp
 
 <div class="fx-page">
-
     <main class="fx-container">
 
         {{-- Success Message --}}
@@ -60,7 +59,7 @@
                         {{-- Facility Image --}}
                         <div class="fx-card-image">
 
-                            @if ($booking->facility->image)
+                            @if ($booking->facility && $booking->facility->image)
                                 <img
                                     src="{{ asset('images/facilities/' . $booking->facility->image) }}"
                                     alt="{{ $booking->facility->name }}"
@@ -87,7 +86,9 @@
                                 {{ ucfirst($booking->status) }}
                             </span>
 
-                            <h3>{{ $booking->facility->name }}</h3>
+                            <h3>
+                                {{ $booking->facility->name ?? 'Facility unavailable' }}
+                            </h3>
 
                         </div>
 
@@ -97,18 +98,20 @@
                             @if ($isAdmin)
                                 <p>
                                     <strong>Student:</strong>
-                                    {{ $booking->user->name }}
+                                    {{ $booking->user->name ?? 'Unknown Student' }}
                                 </p>
                             @endif
 
                             <div class="fx-meta">
 
                                 <span class="fx-chip">
-                                    📅 {{ $booking->booking_date->format('d M Y') }}
+                                    📅
+                                    {{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}
                                 </span>
 
                                 <span class="fx-chip">
-                                    🕒 {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
+                                    🕒
+                                    {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
                                     -
                                     {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
                                 </span>
@@ -212,6 +215,51 @@
 
                                 @endif
 
+                                {{-- Student Delete Booking --}}
+                                @if (! $isAdmin)
+
+                                    @php
+                                        $status = strtolower($booking->status);
+
+                                        $isCancelled = $status === 'cancelled';
+                                        $isRejected = $status === 'rejected';
+                                        $isCompleted = $status === 'completed';
+
+                                        // Combine date and time safely.
+                                        $bookingEnd = \Carbon\Carbon::parse($booking->booking_date)
+                                            ->setTimeFromTimeString($booking->end_time);
+
+                                        $isFinished = $status === 'approved'
+                                            && $bookingEnd->isPast();
+
+                                        $canStudentDelete = $isCancelled
+                                            || $isRejected
+                                            || $isCompleted
+                                            || $isFinished;
+                                    @endphp
+
+                                    @if ($canStudentDelete)
+
+                                        <form
+                                            method="POST"
+                                            action="{{ route('bookings.destroy', $booking) }}"
+                                            onsubmit="return confirm('Are you sure you want to delete this booking? This action cannot be undone.');"
+                                        >
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button
+                                                type="submit"
+                                                class="fx-btn fx-btn-sm fx-btn-light"
+                                            >
+                                                Delete Booking
+                                            </button>
+                                        </form>
+
+                                    @endif
+
+                                @endif
+
                             </div>
 
                         </div>
@@ -251,7 +299,6 @@
         @endif
 
     </main>
-
 </div>
 
 @endsection

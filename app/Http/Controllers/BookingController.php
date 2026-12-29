@@ -372,9 +372,19 @@ class BookingController extends Controller
     /**
      * Administrator delete a booking.
      */
-    public function destroy(Booking $booking)
-    {
-        $this->authorizeAdministrator();
+    
+/**
+ * Delete a booking.
+ * Administrator can delete any booking.
+ * Student can only delete their own completed,
+ * cancelled, or rejected bookings.
+ */
+public function destroy(Booking $booking)
+{
+    $user = auth()->user();
+
+    // Administrator can delete any booking.
+    if ($user->role === 'administrator') {
 
         $booking->delete();
 
@@ -382,5 +392,37 @@ class BookingController extends Controller
             ->route('bookings.index')
             ->with('success', 'Booking deleted successfully.');
     }
+
+    // Student can only delete their own booking.
+    if ($booking->user_id !== $user->id) {
+        abort(403, 'You are not authorized to delete this booking.');
+    }
+
+    $status = strtolower($booking->status);
+
+    // Check whether the booking is eligible for deletion.
+    $isCancelled = $status === 'cancelled';
+    $isRejected = $status === 'rejected';
+    $isCompleted = $status === 'completed';
+
+    // Approved booking can be deleted after its end time.
+    $bookingEnd = \Carbon\Carbon::parse($booking->booking_date)
+    ->setTimeFromTimeString($booking->end_time);
+
+    $isFinished = $status === 'approved' && $bookingEnd->isPast();
+
+    if (! ($isCancelled || $isRejected || $isCompleted || $isFinished)) {
+        return redirect()
+            ->route('bookings.index')
+            ->with('error', 'Only completed, cancelled, or rejected bookings can be deleted.');
+    }
+
+    $booking->delete();
+
+    return redirect()
+        ->route('bookings.index')
+        ->with('success', 'Booking deleted successfully.');
+}
+
 
 }
